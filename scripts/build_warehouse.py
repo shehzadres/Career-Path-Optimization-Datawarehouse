@@ -178,7 +178,7 @@ def build_curated_tables(connection: sqlite3.Connection, source_rows: dict[str, 
         ["company_name", "world_rank", "headquarters", "market_cap_billion_usd", "business_sector"],
         [(r.get("company_name"), as_int(r.get("world_rank")), r.get("headquarter"),
           as_float(r.get("market_cap_billion_usd")), r.get("business_sector"))
-         for r in source_rows.get("company_data.csv", [])])
+         for r in source_rows.get("company_data.csv", []) if r.get("company_name")])
 
     insert("fact_employee",
         ["employee_id", "company_name", "department", "age", "age_when_joined", "years_in_company",
